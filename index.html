@@ -17,6 +17,7 @@
     <title>ගජ වංශය LK — Sri Lanka’s elephant heritage</title>
     <link rel="icon" type="image/svg+xml" href="./assets/brand.svg" />
     <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/journey.css" />
     <link
       rel="preload"
       href="./assets/fonts/NotoSansSinhala-Regular.ttf"
@@ -26,6 +27,7 @@
     />
   </head>
   <body>
+    <div id="journey-scroll-progress" aria-hidden="true"></div>
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
@@ -47,9 +49,9 @@
           </svg>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-          <a href="#home">Home</a><a href="#explore">Explore</a><a href="#heritage">Heritage</a
-          ><a href="#conservation">Conservation</a><a href="#learn">Learn</a
-          ><a href="#gallery">Gallery</a>
+          <a href="#home">මුල් පිටුව</a><a href="#home/about">විශේෂය</a><a href="#home/map">අලි සිතියම</a
+          ><a href="#home/profiles">ප්‍රසිද්ධ අලි</a><a href="#home/gallery">ගැලරිය</a
+          ><a href="#home/checklist">Checklist</a><a href="#home/quiz">Quiz</a>
         </nav>
         <a class="saved-link" href="#collection" aria-label="My collection"
           ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -115,6 +117,7 @@
         ×
       </button>
     </dialog>
+    <button id="back-top" data-action="back-top" aria-label="Back to top">↑</button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <noscript
       ><p class="shell">

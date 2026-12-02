@@ -72,7 +72,7 @@ const feature = (i, title, desc, href) =>
   '</p></div>' +
   icon('arrow', 'feature-arrow') +
   '</a>';
-export function card(p, saved) {
+export function card(p, saved, fullActions = false, compare = []) {
   const isSaved = saved.includes(p.id);
   return (
     '<article class="profile-card"><div class="profile-image">' +
@@ -100,7 +100,31 @@ export function card(p, saved) {
     e(p.id) +
     '">Read story ' +
     icon('arrow') +
-    '</button></div></article>'
+    '</button>' +
+    (fullActions
+      ? '<div class="card-tools"><button class="icon-button" data-action="copy-profile" data-id="' +
+        e(p.id) +
+        '" aria-label="Copy ' +
+        e(p.name) +
+        '">' +
+        icon('copy') +
+        '</button><button class="icon-button" data-action="download-profile" data-id="' +
+        e(p.id) +
+        '" aria-label="Download ' +
+        e(p.name) +
+        '">' +
+        icon('download') +
+        '</button><button class="compare-button ' +
+        (compare.includes(p.id) ? 'selected' : '') +
+        '" data-action="compare-toggle" data-id="' +
+        e(p.id) +
+        '" aria-pressed="' +
+        compare.includes(p.id) +
+        '">' +
+        icon(compare.includes(p.id) ? 'check' : 'plus') +
+        ' Compare</button></div>'
+      : '') +
+    '</div></article>'
   );
 }
 export function home(state) {
@@ -164,13 +188,15 @@ export function home(state) {
     '</section>'
   );
 }
-export function heritage(state) {
+export function heritage(state, embedded = false) {
   return (
-    heading(
-      'ELEPHANT ENCYCLOPEDIA / HERITAGE',
-      'ශ්‍රී ලංකාවේ අලි ඇතුන්',
-      'Explore historical legends, ceremonial tuskers, wild elephant families and conservation stories.',
-    ) +
+    (embedded
+      ? ''
+      : heading(
+          'ELEPHANT ENCYCLOPEDIA / HERITAGE',
+          'ශ්‍රී ලංකාවේ අලි ඇතුන්',
+          'Explore historical legends, ceremonial tuskers, wild elephant families and conservation stories.',
+        )) +
     '<section class="shell section-block page-section"><div class="filter-bar"><label class="search-input">' +
     icon('search') +
     '<input id="search" type="search" value="' +
@@ -192,35 +218,65 @@ export function heritage(state) {
           '</button>',
       )
       .join('') +
-    '</div><div id="results-count" class="results-count" aria-live="polite"></div><div class="profile-grid" id="results"></div></section>' +
-    '<section class="shell section-block"><div class="editorial-panel"><span class="eyebrow">HISTORY & CULTURE</span><h2>A legacy through the centuries.</h2><div class="timeline">' +
-    [
-      ['01', 'Ancient heritage', 'පුරාණ රජ සමයේ අලි ගමන්, යුධ සහ රාජකීය කාර්යයන් සඳහා භාවිත විය.'],
-      ['02', 'Perahera traditions', 'දළදා පෙරහැර හා විහාර සංස්කෘතිය තුළ දළ ඇතුන්ට විශේෂ ස්ථානයක් ඇත.'],
-      ['03', 'Wildlife tourism', 'ජාතික උද්‍යාන තුළ ස්වභාවික අලි නිරීක්ෂණයට අවස්ථා ඇත.'],
-      ['04', 'Conservation and welfare', 'අලි ඇතුන්ගේ වාසස්ථාන සහ සුභසාධනය රැකීම අද අත්‍යවශ්‍යය.'],
-    ]
-      .map(
-        ([n, t, d]) =>
-          '<article><span>' + n + '</span><h3>' + t + '</h3><p>' + d + '</p></article>',
-      )
-      .join('') +
-    '</div></div></section>' +
-    '<section class="shell section-block mini-banner"><div><span class="eyebrow">VISUAL HERITAGE</span><h2>See the island through a different lens.</h2></div>' +
-    button('Open photo journal', '#gallery', 'outline', 'image') +
-    '</section>'
+    '</div>' +
+    (embedded
+      ? '<div class="journey-quick"><span>QUICK SEARCH</span>' +
+        [
+          ['', 'සියල්ල'],
+          ['රාජා', 'රාජා'],
+          ['නැදුන්ගමුවේ', 'නැදුන්ගමුවේ'],
+          ['මිල්ලන්ගොඩ', 'මිල්ලන්ගොඩ'],
+          ['Perahera', 'පෙරහැර'],
+          ['Wild', 'වන අලි'],
+          ['Conservation', 'සංරක්ෂණය'],
+        ]
+          .map(
+            ([q, t]) =>
+              '<button class="quick-chip" data-action="quick-search" data-id="' +
+              e(q) +
+              '" aria-pressed="' +
+              (state.query === q && state.category === 'all' && !state.relatedIds) +
+              '">' +
+              t +
+              '</button>',
+          )
+          .join('') +
+        '<button class="quick-chip reset-chip" data-action="reset-search">Clear filters</button></div><div id="journey-saved"></div>'
+      : '') +
+    '<div id="results-count" class="results-count" aria-live="polite"></div><div class="profile-grid" id="results"></div></section>' +
+    (embedded
+      ? ''
+      : '<section class="shell section-block"><div class="editorial-panel"><span class="eyebrow">HISTORY & CULTURE</span><h2>A legacy through the centuries.</h2><div class="timeline">' +
+        [
+          ['01', 'Ancient heritage', 'පුරාණ රජ සමයේ අලි ගමන්, යුධ සහ රාජකීය කාර්යයන් සඳහා භාවිත විය.'],
+          ['02', 'Perahera traditions', 'දළදා පෙරහැර හා විහාර සංස්කෘතිය තුළ දළ ඇතුන්ට විශේෂ ස්ථානයක් ඇත.'],
+          ['03', 'Wildlife tourism', 'ජාතික උද්‍යාන තුළ ස්වභාවික අලි නිරීක්ෂණයට අවස්ථා ඇත.'],
+          ['04', 'Conservation and welfare', 'අලි ඇතුන්ගේ වාසස්ථාන සහ සුභසාධනය රැකීම අද අත්‍යවශ්‍යය.'],
+        ]
+          .map(
+            ([n, t, d]) =>
+              '<article><span>' + n + '</span><h3>' + t + '</h3><p>' + d + '</p></article>',
+          )
+          .join('') +
+        '</div></div></section>' +
+        '<section class="shell section-block mini-banner"><div><span class="eyebrow">VISUAL HERITAGE</span><h2>See the island through a different lens.</h2></div>' +
+        button('Open photo journal', '#gallery', 'outline', 'image') +
+        '</section>')
   );
 }
-export function mapView(state) {
+export function mapView(state, embedded = false) {
   const p = places.find((x) => x.id === state.place) || places[0];
   const image = p.images[state.placeImage] || p.images[0];
   const attribution = media[image];
+  const photoIndex = galleryItems.findIndex((item) => item.url === attribution?.path);
   return (
-    heading(
-      'HABITAT EXPLORER / SRI LANKA',
-      'අලි ඇතුන්ගේ වාසස්ථාන',
-      'Explore six elephant-related destinations. Compare habitats, learn about the landscape and plan a responsible visit.',
-    ) +
+    (embedded
+      ? ''
+      : heading(
+          'HABITAT EXPLORER / SRI LANKA',
+          'අලි ඇතුන්ගේ වාසස්ථාන',
+          'Explore six elephant-related destinations. Compare habitats, learn about the landscape and plan a responsible visit.',
+        )) +
     '<section class="shell section-block page-section"><div class="explore-layout"><div class="map-panel"><div class="map-top"><div><span class="eyebrow">DESTINATION MAP</span><h2>Sri Lanka</h2></div><span class="map-scale">6 locations · approximate</span></div><div class="map-canvas"><img class="island-map" src="./assets/images/sri-lanka-map.svg" alt="Geographic map of Sri Lanka, showing the island and provincial boundaries">' +
     places
       .map(
@@ -249,6 +305,13 @@ export function mapView(state) {
       media[image]?.path || image,
       p.name + (state.placeImage === 0 ? ' — location photograph' : ' — illustrative context'),
     ) +
+    (photoIndex >= 0
+      ? '<button class="destination-expand" data-action="gallery-open" data-id="' +
+        photoIndex +
+        '" aria-label="Open destination photo">' +
+        icon('image') +
+        '</button>'
+      : '') +
     '<span class="tag">' +
     e(p.badge) +
     '</span></div><div class="destination-content"><div class="thumbs">' +
@@ -298,9 +361,19 @@ export function mapView(state) {
     icon('plus') +
     ' ' +
     (state.plan.includes(p.id) ? 'Remove from plan' : 'Add to visit plan') +
-    '</button><a class="button outline" href="#planner">My plan ' +
+    '</button><a class="button outline" href="' +
+    (embedded ? '#home/planner' : '#planner') +
+    '">My plan ' +
     icon('arrow') +
-    '</a></div></div></article></div><div class="destination-list">' +
+    '</a>' +
+    (embedded
+      ? '<button class="button outline" data-action="related-profiles" data-id="' +
+        p.id +
+        '">Related profiles ' +
+        icon('arrow') +
+        '</button>'
+      : '') +
+    '</div></div></article></div><div class="destination-list">' +
     places
       .map(
         (x, i) =>
@@ -319,19 +392,22 @@ export function mapView(state) {
           '</button>',
       )
       .join('') +
-    '</div></section><section class="shell section-block">' +
-    section(
-      'RELATED STORIES',
-      'Meet the elephants.',
-      'Discover the lives and stories connected to this kind of habitat.',
-    ) +
-    '<div class="profile-grid">' +
-    p.related
-      .map((id) => profiles.find((x) => x.id === id))
-      .filter(Boolean)
-      .map((x) => card(x, state.saved))
-      .join('') +
-    '</div></section>'
+    '</div></section>' +
+    (embedded
+      ? ''
+      : '<section class="shell section-block">' +
+        section(
+          'RELATED STORIES',
+          'Meet the elephants.',
+          'Discover the lives and stories connected to this kind of habitat.',
+        ) +
+        '<div class="profile-grid">' +
+        p.related
+          .map((id) => profiles.find((x) => x.id === id))
+          .filter(Boolean)
+          .map((x) => card(x, state.saved))
+          .join('') +
+        '</div></section>')
   );
 }
 export function conservation(state) {
@@ -658,13 +734,15 @@ export const galleryItems = [
   },
   { title: 'Forest & family', category: 'Wildlife', url: hero, generated: true },
 ];
-export function gallery(state) {
+export function gallery(state, embedded = false) {
   return (
-    heading(
-      'PHOTO JOURNAL / VISUAL STORIES',
-      'Scenes from elephant country.',
-      'Browse wildlife and cultural imagery. Representative and AI-generated visuals are labelled.',
-    ) +
+    (embedded
+      ? ''
+      : heading(
+          'PHOTO JOURNAL / VISUAL STORIES',
+          'Scenes from elephant country.',
+          'Browse wildlife and cultural imagery. Representative and AI-generated visuals are labelled.',
+        )) +
     '<section class="shell section-block page-section"><div class="filter-tabs">' +
     ['All', 'Wildlife', 'Heritage', 'Conservation']
       .map(
@@ -842,5 +920,38 @@ export function credits() {
       )
       .join('') +
     '<p>Other historical image references retained from the original project link to Wikimedia Commons. Where a photo cannot load, a generic illustrated placeholder is displayed.</p><h2>Fonts</h2><p>Noto Sans Sinhala, licensed under the SIL Open Font License 1.1.</p></article></section>'
+  );
+}
+
+export function compareDialog(items) {
+  const row = (label, value) =>
+    '<tr><th scope="row">' +
+    label +
+    '</th>' +
+    items.map((p) => '<td>' + e(value(p)) + '</td>').join('') +
+    '</tr>';
+  return (
+    '<div class="dialog-body compare-dialog"><span class="eyebrow">ELEPHANT FIELD GUIDE</span><h2 id="dialog-title">Compare elephant profiles</h2><p>Compare stories and educational context side by side. Representative photos are labelled.</p><div class="compare-scroll"><table><thead><tr><th scope="col">Profile</th>' +
+    items
+      .map(
+        (p) =>
+          '<th scope="col">' +
+          img(photo(p), p.name, '', 'eager') +
+          '<strong>' +
+          e(p.name) +
+          '</strong>' +
+          (p.representative ? '<small>Representative image</small>' : '') +
+          '</th>',
+      )
+      .join('') +
+    '</tr></thead><tbody>' +
+    row('Category', (p) => categories[p.category] || p.category) +
+    row('Era', (p) => p.era) +
+    row('Type', (p) => p.type) +
+    row('Theme', (p) => p.theme) +
+    row('Story', (p) => p.short) +
+    '</tbody></table></div><div class="actions"><button class="button outline" data-action="compare-clear">Clear comparison</button><button class="button primary" data-action="close-dialog">Done ' +
+    icon('check') +
+    '</button></div></div>'
   );
 }

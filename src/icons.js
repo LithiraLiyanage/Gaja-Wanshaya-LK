@@ -1,4 +1,8 @@
 const paths = {
+  water: "<path d='M12 3c-3 5-7 8-7 12a7 7 0 0 0 14 0c0-4-4-7-7-12Z'/>",
+  pause: "<path d='M9 5v14m6-14v14'/>",
+  play: "<path d='m8 5 12 7-12 7Z'/>",
+  up: "<path d='M12 19V5m-6 6 6-6 6 6'/>",
   arrow: "<path d='M5 12h14m-6-6 6 6-6 6'/>",
   diagonal: "<path d='M6 18 18 6M8 6h10v10'/>",
   map: "<path d='m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15'/>",

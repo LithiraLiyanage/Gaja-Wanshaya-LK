@@ -63,6 +63,11 @@ export const checklist = [
 ];
 export const facts = [
   {
+    title: 'Water is life',
+    description: 'වැව්, දිය දොළ සහ ජල මූලාශ්‍ර අලි රැළවලට අත්‍යවශ්‍ය වේ.',
+    icon: 'water',
+  },
+  {
     title: 'Ecosystem engineers',
     description: 'අලි ඇතුන් බීජ පතුරවමින් වනාන්තර නැවත වර්ධනයට දායක වේ.',
     icon: 'leaf',

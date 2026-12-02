@@ -19,7 +19,7 @@ A Sinhala-first, responsive educational platform for discovering and protecting 
 
 ## Overview
 
-Gaja Wanshaya LK brings Sri Lankan elephant stories, wildlife destinations, conservation awareness and ethical tourism into one accessible educational experience. Version 2 replaces the original monolithic HTML prototype with a modular web project while retaining its 12 elephant profiles and six destinations.
+Gaja Wanshaya LK brings Sri Lankan elephant stories, wildlife destinations, conservation awareness and ethical tourism into one accessible educational experience. Version 2 restores the original complete single-page journey in a modular web project: all original sections, 12 elephant profiles and six destinations, alongside dedicated pages for deeper exploration.
 
 This is an independent **educational portfolio project**, not an official government site, wildlife tracking service, booking platform or accredited certification provider.
 
@@ -31,26 +31,26 @@ This is an independent **educational portfolio project**, not an official govern
 
 ## Features
 
-| Page            | Capabilities                                                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Home            | Editorial wildlife imagery, manually controlled hero carousel, clear navigation and featured stories                       |
-| Explore         | Geographic Sri Lanka map, six interactive destination markers, location photographs, related profiles                      |
-| Heritage        | Twelve original profiles, Sinhala/English keyword search, category filters, sorting, detailed stories, copy/download/share |
-| Conservation    | Source-linked survey estimates, threats, persistent responsible-visitor checklist and downloadable SVG educational badge   |
-| Learn           | Six-question interactive quiz, explanations, personal best, resume progress and downloadable result                        |
-| Visit planner   | Add/remove destinations, tentative date, notes, export a personal itinerary                                                |
-| Collection      | Persistent saved profiles and private custom-profile workshop                                                              |
-| Gallery         | Category filters, keyboard-friendly modal viewer, licensed real photos and labelled AI illustration                        |
-| About & credits | Project scope, privacy, sources and image attribution; optional synthesized ambience                                       |
+| Page            | Capabilities                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home            | Four-photo autoplay hero with manual pause/navigation, scroll progress, complete original section layout, animated facts and quick jumps                                                                |
+| Explore         | Geographic Sri Lanka map, six interactive destination markers, location photographs, related profiles                                                                                                   |
+| Heritage        | Twelve original profiles, Sinhala/English keyword search, category filters, named quick-search chips, mapped related profiles, saved strip, side-by-side comparison (2–3 profiles), copy/download/share |
+| Conservation    | Source-linked survey estimates, threats, persistent responsible-visitor checklist, downloadable SVG educational badge and local validated pledge form                                                   |
+| Learn           | Six-question interactive quiz, explanations, personal best, resume progress and downloadable result                                                                                                     |
+| Visit planner   | Add/remove destinations, tentative date, notes, export a personal itinerary                                                                                                                             |
+| Collection      | Persistent saved profiles, inline custom-profile workshop and personal field journal                                                                                                                    |
+| Gallery         | Category filters, keyboard-friendly modal viewer, licensed real photos and labelled AI illustration                                                                                                     |
+| About & credits | Project scope, privacy, sources and image attribution; optional synthesized ambience                                                                                                                    |
 
 ### UI/UX
 
 - Editorial forest-green, neutral cream and warm gold design system.
 - Mobile-first responsive screens, self-hosted Sinhala fonts, optimized WebP files.
 - Real Wikimedia Commons photographs, including images from all six destinations.
-- Subtle entrance, image hover and chart animations with reduced-motion support.
+- Cinematic photo transitions, floating leaves, animated title, animated counters, scroll reveal and hover effects with reduced-motion support.
 - Accessible semantic controls, focus styles, native dialogs, keyboard gallery controls and live status messages.
-- No artificial loading screen or automatic audio.
+- No artificial loading screen or automatic audio; slideshow can be paused and respects reduced-motion preferences.
 
 ## Quick start
 
@@ -63,7 +63,7 @@ npm ci
 npm run dev
 ```
 
-Visit **http://localhost:4173**. Set the `PORT` environment variable to change the port.
+Visit **http://localhost:4173**. On Windows PowerShell, if scripts are blocked, use `npm.cmd ci` and `npm.cmd run dev` rather than changing the execution policy. Set the `PORT` environment variable to change the port.
 
 ```bash
 npm run test   # unit, template and HTTP integration tests
@@ -88,6 +88,8 @@ Gaja-Wanshaya-LK/
 ├── src/
 │   ├── app.js                  # Routing, interaction and stored state
 │   ├── view.js                 # Reusable page and dialog templates
+│   ├── journey.js              # Complete single-page heritage journey
+│   ├── journey.css             # Reference-inspired home-page presentation
 │   ├── state.js                # Validation, search and storage helpers
 │   ├── icons.js                # Inline vector icon set
 │   ├── styles.css              # Design system and responsive styles

@@ -5,9 +5,15 @@ test('home and all public pages render without runtime failures', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await expect(page.locator('.hero')).toBeVisible();
-  await expect(page.locator('.profile-card')).toHaveCount(3);
+  await expect(page.locator('#results .profile-card')).toHaveCount(12);
+  await expect(page.locator('.journey-section')).toHaveCount(13);
+  await expect(page.locator('.gallery-item')).toHaveCount(19);
+  await expect(page.locator('.map-marker')).toHaveCount(6);
   await page.getByRole('button', { name: 'Next hero image' }).click();
   await expect(page.locator('.hero-credit')).toContainText('Eli Solidum');
+  await page.getByRole('button', { name: 'Open current slideshow photo' }).click();
+  await expect(page.locator('#detail-dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
   for (const route of [
     'explore',
     'heritage',
@@ -83,4 +89,49 @@ test('map planner, checklist and learning progress work and persist', async ({ p
   await expect(page.locator('.quiz-finished h2')).toHaveText('6 / 6');
   await page.reload();
   await expect(page.locator('.quiz-finished h2')).toHaveText('6 / 6');
+});
+
+test('unified homepage connects the original sections and new features', async ({ page }) => {
+  await page.goto('/#home/map');
+  await expect(page.locator('#journey-map')).toBeVisible();
+  await page.locator('.destination-item[data-id="yala"]').click();
+  await page.getByRole('button', { name: 'Related profiles' }).click();
+  await expect(page).toHaveURL(/#home\/profiles/);
+  await expect(page.locator('#results-count')).toContainText('Related to');
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await expect(page.locator('#results .profile-card')).toHaveCount(12);
+  const comparison = page.locator('#results [data-action="compare-toggle"]');
+  await comparison.nth(0).click();
+  await comparison.nth(1).click();
+  await page.getByRole('button', { name: 'Compare profiles', exact: true }).click();
+  await expect(page.locator('.compare-scroll th[scope="col"]')).toHaveCount(3);
+  await page.keyboard.press('Escape');
+  await page.locator('.compare-strip [data-action="compare-clear"]').click();
+  await page.locator('[data-action="quick-search"][data-id="නැදුන්ගමුවේ"]').click();
+  await expect(page.locator('#results .profile-card')).toHaveCount(1);
+  await page.locator('#results [data-action="favorite"]').click();
+  await expect(page.locator('#journey-saved')).toContainText('Saved stories (1)');
+  await page.goto('/#home/admin');
+  const workshop = page.locator('#journey-custom-form');
+  await workshop.locator('[name="name"]').fill('My safari notes');
+  await workshop
+    .locator('[name="description"]')
+    .fill('Observational wildlife notes for my education.');
+  await workshop.locator('[type="submit"]').click();
+  await expect(page.locator('#results .profile-card')).toHaveCount(13);
+  await page.goto('/#home/pledge');
+  const pledge = page.locator('#journey-pledge-form');
+  await pledge
+    .locator('[name="pledge"]')
+    .fill('I will respect habitats and never feed wild elephants.');
+  await pledge.locator('[type="submit"]').click();
+  await expect(pledge.locator('.pledge-success')).toBeVisible();
+  await page.reload();
+  await expect(pledge.locator('[name="pledge"]')).toHaveValue(
+    'I will respect habitats and never feed wild elephants.',
+  );
+  await expect(page.locator('#results .profile-card')).toHaveCount(13);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    .toBeTruthy();
 });

@@ -12,6 +12,7 @@ import {
   validateCustom,
 } from './state.js';
 import * as view from './view.js';
+import { journey, journeySlides, sections as journeySections } from './journey.js';
 import { icon } from './icons.js';
 const $ = (s, root = document) => root.querySelector(s);
 const app = $('#app'),
@@ -81,6 +82,12 @@ const validQuiz = (q) =>
 let state = {
   route: 'home',
   heroSlide: 0,
+  heroPlaying: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  relatedIds: null,
+  relatedName: '',
+  compare: [...new Set(read('compare', [], strings))]
+    .filter((id) => [...profiles, ...storedCustom].some((p) => p.id === id))
+    .slice(0, 3),
   query: '',
   category: 'all',
   sort: 'featured',
@@ -120,21 +127,12 @@ function persist(key) {
     notify('Storage unavailable. Changes will last only for this session.');
 }
 function route() {
-  const aliases = {
-    profiles: 'heritage',
-    map: 'explore',
-    story: 'heritage',
-    perahera: 'heritage',
-    facts: 'learn',
-    quiz: 'learn',
-    checklist: 'conservation',
-    admin: 'collection',
-    pledge: 'conservation',
-    finalCta: 'conservation',
-  };
-  const hash = location.hash.slice(1);
-  const [name, id] = hash.split('/');
-  const next = aliases[name] || name || 'home';
+  const [name, id] = location.hash.slice(1).split('/');
+  const legacy =
+    journeySections.includes(name) &&
+    !['gallery', 'conservation', 'planner', 'about'].includes(name);
+  const next = legacy ? 'home' : name || 'home';
+  const previous = state.route;
   state.route = [
     'home',
     'heritage',
@@ -149,21 +147,31 @@ function route() {
   ].includes(next)
     ? next
     : 'home';
+  const anchor = state.route === 'home' ? (legacy ? name : id) : null;
   if (state.route === 'explore' && places.some((p) => p.id === id)) {
     state.place = id;
     state.placeImage = 0;
   }
-  render();
+  const sameHome = previous === 'home' && state.route === 'home' && app.querySelector('.journey');
+  if (!sameHome) render();
   if (dialog.open) dialog.close();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (anchor && journeySections.includes(anchor)) {
+    document.getElementById('journey-' + anchor)?.scrollIntoView({
+      behavior:
+        matchMedia('(prefers-reduced-motion: reduce)').matches || !sameHome ? 'instant' : 'smooth',
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
   $('#main-content').focus({ preventScroll: true });
   if (state.route === 'heritage' && id && all().some((p) => p.id === id)) openProfile(id);
   $('#site-nav').classList.remove('open');
   $('#menu-toggle').setAttribute('aria-expanded', 'false');
+  updateScroll();
 }
 function render(animate = true) {
   const views = {
-    home: view.home,
+    home: journey,
     heritage: view.heritage,
     explore: view.mapView,
     conservation: view.conservation,
@@ -174,6 +182,7 @@ function render(animate = true) {
     about: view.about,
     credits: view.credits,
   };
+  document.body.classList.toggle('is-journey', state.route === 'home');
   app.innerHTML = views[state.route](state);
   if (animate) {
     app.classList.remove('page-enter');
@@ -198,22 +207,193 @@ function render(animate = true) {
     credits: 'Image credits',
   };
   document.title = 'Gaja Wanshaya LK | ' + routeTitles[state.route];
-  if (state.route === 'heritage') renderResults();
+  if (['home', 'heritage'].includes(state.route)) renderResults();
   setupReveal();
+  updateScroll();
+  updateAudioButton();
 }
 function renderResults() {
-  const p = searchProfiles(all(), state.query, state.category, state.sort);
+  const pool = state.relatedIds ? all().filter((x) => state.relatedIds.includes(x.id)) : all();
+  const p = searchProfiles(pool, state.query, state.category, state.sort);
   $('#results-count').textContent =
-    p.length + ' ' + (p.length === 1 ? 'profile' : 'profiles') + ' found';
+    p.length +
+    ' ' +
+    (p.length === 1 ? 'profile' : 'profiles') +
+    ' found' +
+    (state.relatedName ? ' · Related to ' + state.relatedName : '');
   $('#results').innerHTML = p.length
-    ? p.map((x) => view.card(x, state.saved)).join('')
+    ? p.map((x) => view.card(x, state.saved, state.route === 'home', state.compare)).join('')
     : '<div class="empty"><span class="feature-icon">' +
       icon('search') +
       '</span><h3>No matching profiles</h3><p>Try another name or reset the selected filters.</p><button class="button outline" data-action="reset-search">Reset filters</button></div>';
+  const strip = $('#journey-saved');
+  if (strip) {
+    const saved = all().filter((x) => state.saved.includes(x.id));
+    strip.innerHTML =
+      '<div class="saved-strip"><span>' +
+      icon('heart') +
+      ' Saved stories (' +
+      saved.length +
+      ')</span>' +
+      (saved.length
+        ? saved
+            .map(
+              (x) =>
+                '<button data-action="profile" data-id="' +
+                e(x.id) +
+                '">' +
+                e(x.name) +
+                '</button>',
+            )
+            .join('')
+        : '<span class="muted">Tap a heart to save your favourite elephant.</span>') +
+      '<a href="#collection">My collection →</a></div>';
+    const compareItems = all().filter((p) => state.compare.includes(p.id));
+    strip.insertAdjacentHTML(
+      'beforeend',
+      '<div class="compare-strip"><strong>PROFILE COMPARE · ' +
+        compareItems.length +
+        '/3</strong><span>' +
+        (compareItems.length
+          ? compareItems.map((p) => e(p.name)).join(' · ')
+          : 'Select up to three elephant profiles to compare their heritage, era and story.') +
+        '</span><button class="button outline" data-action="compare-clear" ' +
+        (!compareItems.length ? 'disabled' : '') +
+        '>Clear</button><button class="button primary" data-action="compare-open" ' +
+        (compareItems.length < 2 ? 'disabled' : '') +
+        '>Compare profiles ' +
+        icon('arrow') +
+        '</button></div>',
+    );
+    app
+      .querySelectorAll('[data-action="quick-search"]')
+      .forEach((b) =>
+        b.setAttribute(
+          'aria-pressed',
+          String(state.query === b.dataset.id && state.category === 'all' && !state.relatedIds),
+        ),
+      );
+  }
+}
+let scrollFrame = 0,
+  countObserver,
+  countsAnimated = false;
+function updateScroll() {
+  const y = window.scrollY;
+  $('.site-header').classList.toggle('scrolled', y > 30);
+  $('#back-top').classList.toggle('visible', y > 500);
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  $('#journey-scroll-progress').style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
+  if (state.route === 'home') {
+    let selected = 'home';
+    for (const id of journeySections) {
+      const el = $('#journey-' + id);
+      if (el && el.getBoundingClientRect().top <= 140) selected = id;
+    }
+    const hash = selected === 'home' ? '#home' : '#home/' + selected;
+    document.querySelectorAll('.site-nav a,.journey-index a').forEach((a) => {
+      if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+}
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollFrame)
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateScroll();
+      });
+  },
+  { passive: true },
+);
+window.addEventListener('resize', updateScroll, { passive: true });
+function updateJourneyHero() {
+  const slider = $('.journey-slider');
+  if (!slider) return;
+  const slide = journeySlides[state.heroSlide];
+  slider.querySelectorAll('.journey-slide').forEach((node, i) => {
+    node.classList.toggle('active', i === state.heroSlide);
+    node.setAttribute('aria-hidden', String(i !== state.heroSlide));
+  });
+  slider.querySelectorAll('[data-action="hero-dot"]').forEach((b, i) => {
+    b.classList.toggle('active', i === state.heroSlide);
+    b.setAttribute('aria-pressed', String(i === state.heroSlide));
+  });
+  $('#hero-index').textContent = '0' + (state.heroSlide + 1) + ' / 0' + journeySlides.length;
+  $('#hero-caption').textContent = slide.caption;
+  $('.hero-credit', slider).textContent = slide.credit;
+  const toggle = $('[data-action="hero-play"]', slider);
+  toggle.setAttribute('aria-pressed', String(state.heroPlaying));
+  toggle.setAttribute('aria-label', state.heroPlaying ? 'Pause slideshow' : 'Play slideshow');
+  toggle.innerHTML = icon(state.heroPlaying ? 'pause' : 'play');
+}
+function advanceHero(step) {
+  state.heroSlide = (state.heroSlide + step + journeySlides.length) % journeySlides.length;
+  updateJourneyHero();
+}
+let heroTimer;
+function scheduleHero() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => {
+    const slider = $('.journey-slider');
+    if (
+      state.heroPlaying &&
+      slider &&
+      !document.hidden &&
+      !dialog.open &&
+      !slider.matches(':hover,:focus-within') &&
+      slider.getBoundingClientRect().bottom > 0
+    )
+      advanceHero(1);
+  }, 7000);
+}
+function setupCounters() {
+  countObserver?.disconnect();
+  const grid = $('.journey-stat-grid');
+  if (
+    !grid ||
+    countsAnimated ||
+    !('IntersectionObserver' in window) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    return;
+  countObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((x) => x.isIntersecting)) return;
+      countsAnimated = true;
+      countObserver.disconnect();
+      const nodes = [...grid.querySelectorAll('[data-count]')];
+      const start = performance.now();
+      function tick(now) {
+        const fraction = Math.min(1, (now - start) / 850);
+        for (const n of nodes)
+          n.textContent = (
+            Number(n.dataset.count) *
+            (1 - Math.pow(1 - fraction, 3))
+          ).toLocaleString('en-US', {
+            minimumFractionDigits: Number(n.dataset.decimals),
+            maximumFractionDigits: Number(n.dataset.decimals),
+          });
+        if (fraction < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    },
+    { threshold: 0.25 },
+  );
+  countObserver.observe(grid);
+}
+function updateAudioButton() {
+  const b = $('.journey-audio');
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(!!ambience));
+  $('span', b).textContent = ambience ? 'හඬ නවත්වන්න' : 'වනයේ හඬ';
 }
 let observer;
 function setupReveal() {
   observer?.disconnect();
+  setupCounters();
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
     return;
   observer = new IntersectionObserver(
@@ -251,9 +431,17 @@ function showGallery(index) {
   galleryIndex = (index + view.galleryItems.length) % view.galleryItems.length;
   showDialog(view.galleryDialog(galleryIndex), 'gallery');
 }
-function refresh(focusAction, focusId) {
+function refresh(focusAction, focusId, skipForm = '') {
   const y = scrollY;
+  const drafts = ['journey-custom-form', 'journey-pledge-form']
+    .filter((id) => id !== skipForm)
+    .map((id) => [id, $('#' + id) ? [...new FormData($('#' + id)).entries()] : []]);
   render(false);
+  for (const [id, fields] of drafts)
+    for (const [name, value] of fields) {
+      const input = $('#' + id)?.elements.namedItem(name);
+      if (input) input.value = value;
+    }
   window.scrollTo({ top: y, behavior: 'instant' });
   if (focusAction) {
     const match = [...app.querySelectorAll('[data-action]')].find(
@@ -323,6 +511,7 @@ async function toggleAudio() {
   if (ambience) {
     await ambience.close();
     ambience = null;
+    updateAudioButton();
     notify('Ambience paused');
     return;
   }
@@ -349,6 +538,7 @@ async function toggleAudio() {
     await ctx.resume();
     src.start();
     ambience = ctx;
+    updateAudioButton();
     notify('Synthesised ambience playing');
   } catch {
     notify('Audio is unavailable on this device');
@@ -362,10 +552,81 @@ document.addEventListener('click', (event) => {
   switch (action) {
     case 'hero-prev':
     case 'hero-next':
-      state.heroSlide =
-        (state.heroSlide + (action === 'hero-next' ? 1 : -1) + view.heroSlides.length) %
-        view.heroSlides.length;
-      refresh(action, undefined);
+      advanceHero(action === 'hero-next' ? 1 : -1);
+      scheduleHero();
+      break;
+    case 'hero-dot':
+      state.heroSlide = Number(id);
+      updateJourneyHero();
+      scheduleHero();
+      break;
+    case 'hero-play':
+      state.heroPlaying = !state.heroPlaying;
+      updateJourneyHero();
+      scheduleHero();
+      break;
+    case 'back-top':
+      if (location.hash === '#home')
+        window.scrollTo({
+          top: 0,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      else location.hash = '#home';
+      break;
+    case 'quick-search':
+      state.query = id;
+      state.category = 'all';
+      state.relatedIds = null;
+      state.relatedName = '';
+      refresh(action, id);
+      break;
+    case 'related-profiles': {
+      const p = places.find((x) => x.id === id);
+      if (!p) break;
+      state.category = 'all';
+      state.query = '';
+      state.relatedIds = p.related;
+      state.relatedName = p.name;
+      refresh();
+      if (location.hash === '#home/profiles') $('#journey-profiles')?.scrollIntoView();
+      else location.hash = '#home/profiles';
+      break;
+    }
+    case 'hero-photo': {
+      const index = view.galleryItems.findIndex(
+        (x) => x.url === journeySlides[state.heroSlide].url,
+      );
+      if (index >= 0) showGallery(index);
+      break;
+    }
+    case 'compare-toggle':
+      if (!state.compare.includes(id) && state.compare.length >= 3) {
+        notify('Compare up to three profiles. Remove one to add another.');
+        break;
+      }
+      if (!all().some((x) => x.id === id)) break;
+      state.compare = uniqueToggle(state.compare, id);
+      persist('compare');
+      renderResults();
+      [...app.querySelectorAll('[data-action="compare-toggle"]')]
+        .find((b) => b.dataset.id === id)
+        ?.focus({ preventScroll: true });
+      break;
+    case 'compare-open':
+      if (state.compare.length >= 2)
+        showDialog(
+          view.compareDialog(
+            state.compare.map((id) => all().find((p) => p.id === id)).filter(Boolean),
+          ),
+          'compare',
+        );
+      break;
+    case 'compare-clear':
+      state.compare = [];
+      persist('compare');
+      if (dialog.open) dialog.close();
+      renderResults();
+      notify('Comparison cleared');
       break;
     case 'profile':
       openProfile(id);
@@ -383,12 +644,16 @@ document.addEventListener('click', (event) => {
       break;
     case 'category':
       state.category = id;
+      state.relatedIds = null;
+      state.relatedName = '';
       refresh(action, id);
       break;
     case 'reset-search':
       state.category = 'all';
       state.query = '';
       state.sort = 'featured';
+      state.relatedIds = null;
+      state.relatedName = '';
       refresh();
       $('#search')?.focus();
       break;
@@ -518,6 +783,8 @@ document.addEventListener('click', (event) => {
       break;
     case 'confirm-clear':
       state.saved = state.saved.filter((id) => !state.custom.some((p) => p.id === id));
+      state.compare = state.compare.filter((id) => !state.custom.some((p) => p.id === id));
+      persist('compare');
       state.custom = [];
       persist('saved');
       persist('custom');
@@ -534,6 +801,8 @@ document.addEventListener('input', (event) => {
   const el = event.target;
   if (el.id === 'search') {
     state.query = el.value;
+    state.relatedIds = null;
+    state.relatedName = '';
     renderResults();
   }
   if (el.id === 'visit-notes') {
@@ -564,7 +833,7 @@ document.addEventListener('change', (event) => {
 });
 document.addEventListener('submit', (event) => {
   const form = event.target;
-  if (form.id === 'custom-form') {
+  if (['custom-form', 'journey-custom-form'].includes(form.id)) {
     event.preventDefault();
     const f = new FormData(form),
       name = String(f.get('name')).trim(),
@@ -578,17 +847,22 @@ document.addEventListener('submit', (event) => {
     const id = 'local-' + (crypto.randomUUID?.() || Date.now());
     state.custom.push(normalizeCustom({ id, name, desc, image }));
     persist('custom');
-    dialog.close();
-    refresh();
+    if (dialog.open) dialog.close();
+    state.query = '';
+    state.category = 'all';
+    state.relatedIds = null;
+    state.relatedName = '';
+    refresh(undefined, undefined, form.id);
     notify('Private profile created');
   }
-  if (form.id === 'pledge-form') {
+  if (['pledge-form', 'journey-pledge-form'].includes(form.id)) {
     event.preventDefault();
     const p = String(new FormData(form).get('pledge')).trim();
     if (p.length < 10) return;
     state.pledge = p;
     persist('pledge');
-    dialog.close();
+    if (dialog.open) dialog.close();
+    if (state.route === 'home') refresh(undefined, undefined, form.id);
     notify('Your personal pledge was saved');
   }
 });
@@ -625,3 +899,4 @@ $('#menu-toggle').addEventListener('click', () => {
 window.addEventListener('hashchange', route);
 $('#year').textContent = new Date().getFullYear();
 route();
+scheduleHero();
