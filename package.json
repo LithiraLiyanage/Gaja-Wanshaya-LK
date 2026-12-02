@@ -1,0 +1,24 @@
+{
+  "name": "gaja-wanshaya-lk",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sinhala-first Sri Lankan elephant heritage and conservation platform",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run format:check && npm run test && npm run build",
+    "format": "prettier --write \"index.html\" \"src/**/*.{js,css}\" \"server/*.js\" \"api/*.js\" \"tests/**/*.js\" \"playwright.config.js\" \"scripts/*.js\" \"*.json\" \"docs/*.md\" \"README.md\"",
+    "format:check": "prettier --check \"index.html\" \"src/**/*.{js,css}\" \"server/*.js\" \"api/*.js\" \"tests/**/*.js\" \"playwright.config.js\" \"scripts/*.js\" \"*.json\" \"docs/*.md\" \"README.md\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.1"
+  }
+}

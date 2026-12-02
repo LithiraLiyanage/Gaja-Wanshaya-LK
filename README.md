@@ -1,400 +1,148 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B3D2E,45:2F7D59,75:8ACB8B,100:D8E89A&height=220&section=header&text=Gaja%20Wanshaya%20LK&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Sri%20Lankan%20Elephant%20Heritage%20Interactive%20Website&descAlignY=58&descSize=16" />
+<img src="./assets/brand.svg" width="88" alt="Gaja Wanshaya LK branding">
 
-# 🐘🌿 ගජ වංශය LK
+# ගජ වංශය LK — Gaja Wanshaya LK
 
-### Sri Lankan Elephant Heritage Interactive Website
+**Sri Lankan elephant heritage, wildlife education and responsible tourism**
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=1000&color=2F7D59&center=true&vCenter=true&width=900&lines=Sri+Lankan+Elephant+Heritage+Website;Sinhala+Interactive+Wildlife+Experience;Real+Sri+Lanka+Map+%7C+Elephant+Profiles;Quiz+Badge+System+%7C+Conservation+Dashboard;Designed+%26+Developed+by+Lithira+Liyanage" alt="Typing SVG" />
+A Sinhala-first, responsive educational platform for discovering and protecting Sri Lanka's elephant heritage.
 
-<br/>
+[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-3C873A)](https://nodejs.org/)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E)
+![Vercel](https://img.shields.io/badge/Vercel-ready-000000)
+![CI](https://github.com/LithiraLiyanage/Gaja-Wanshaya-LK/actions/workflows/ci.yml/badge.svg)
 
-![HTML](https://img.shields.io/badge/HTML5-Static_Website-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-Green_UI_Animations-2F7D59?style=for-the-badge\&logo=css3\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Interactive_Logic-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
-![LocalStorage](https://img.shields.io/badge/LocalStorage-Demo_Data-8ACB8B?style=for-the-badge)
-![Vercel](https://img.shields.io/badge/Vercel-Live_Demo-000000?style=for-the-badge\&logo=vercel\&logoColor=white)
-![Sinhala](https://img.shields.io/badge/Language-Sinhala_UI-D8E89A?style=for-the-badge)
-
-<br/>
-
-🌱 **A premium green-themed Sinhala interactive web experience about Sri Lankan elephants, famous tuskers, wildlife locations, elephant conservation, ethical tourism, and cultural heritage.**
-
-<br/>
-
-🔗 **Live Demo**
-👉 [View Website](https://gaja-wanshaya-lk.vercel.app)
+[Explore the existing live deployment](https://gaja-wanshaya-lk.vercel.app) · [Architecture](./docs/architecture.md) · [Media credits](./docs/media-credits.md)
 
 </div>
 
----
+## Overview
 
-## 🌿 Project Overview
+Gaja Wanshaya LK brings Sri Lankan elephant stories, wildlife destinations, conservation awareness and ethical tourism into one accessible educational experience. Version 2 replaces the original monolithic HTML prototype with a modular web project while retaining its 12 elephant profiles and six destinations.
 
-**ගජ වංශය LK** is a Sinhala interactive website designed to showcase the living heritage of Sri Lankan elephants.
-The project combines **wildlife education, cultural storytelling, conservation awareness, animated UI, interactive map navigation, quiz learning, profile exploration, and ethical tourism guidance** into one clean static web experience.
+This is an independent **educational portfolio project**, not an official government site, wildlife tracking service, booking platform or accredited certification provider.
 
-This website was designed with a **premium green nature-inspired theme** to represent forests, wildlife, conservation, and Sri Lankan elephant heritage.
+## Interface preview
 
----
+![Desktop homepage](./docs/screenshots/home.jpg)
 
-## 🐘 Main Purpose
+[Habitat explorer](./docs/screenshots/habitat-explorer.jpg) · [Elephant catalogue](./docs/screenshots/heritage.jpg) · [Conservation dashboard](./docs/screenshots/conservation.jpg) · [Mobile homepage](./docs/screenshots/mobile.jpg)
 
-This project was created to build awareness about:
+## Features
 
-* 🇱🇰 Sri Lankan elephants
-* 👑 Famous tuskers and ceremonial elephants
-* 🌿 Elephant habitats and wildlife locations
-* 🛡️ Conservation challenges
-* 🧭 Ethical wildlife tourism
-* 🧠 Educational elephant facts
-* 🐾 Human-elephant coexistence
+| Page            | Capabilities                                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Home            | Editorial wildlife imagery, manually controlled hero carousel, clear navigation and featured stories                       |
+| Explore         | Geographic Sri Lanka map, six interactive destination markers, location photographs, related profiles                      |
+| Heritage        | Twelve original profiles, Sinhala/English keyword search, category filters, sorting, detailed stories, copy/download/share |
+| Conservation    | Source-linked survey estimates, threats, persistent responsible-visitor checklist and downloadable SVG educational badge   |
+| Learn           | Six-question interactive quiz, explanations, personal best, resume progress and downloadable result                        |
+| Visit planner   | Add/remove destinations, tentative date, notes, export a personal itinerary                                                |
+| Collection      | Persistent saved profiles and private custom-profile workshop                                                              |
+| Gallery         | Category filters, keyboard-friendly modal viewer, licensed real photos and labelled AI illustration                        |
+| About & credits | Project scope, privacy, sources and image attribution; optional synthesized ambience                                       |
 
----
+### UI/UX
 
-## ✨ Key Features
+- Editorial forest-green, neutral cream and warm gold design system.
+- Mobile-first responsive screens, self-hosted Sinhala fonts, optimized WebP files.
+- Real Wikimedia Commons photographs, including images from all six destinations.
+- Subtle entrance, image hover and chart animations with reduced-motion support.
+- Accessible semantic controls, focus styles, native dialogs, keyboard gallery controls and live status messages.
+- No artificial loading screen or automatic audio.
 
-### 🗺️ Real Sri Lanka Elephant Map
+## Quick start
 
-Interactive Sri Lanka map with important elephant-related locations:
-
-* 📍 මින්නේරිය
-* 📍 කවුඩුල්ල
-* 📍 වස්ගමුව
-* 📍 පින්නවල
-* 📍 උඩවලව
-* 📍 යාල
-
-When a location is selected, the right-side information card dynamically updates with:
-
-* Location name
-* Location description
-* Wildlife type
-* Best viewing context
-* Related images
-* Mini image gallery
-* Related elephant profile filtering
-
----
-
-### 🐘 Elephant Profile Cards
-
-The website includes multiple Sri Lankan elephant profiles with rich details.
-
-Each profile contains:
-
-* Elephant name
-* Category
-* Era / period
-* Short description
-* Full story modal
-* Image
-* Special notes
-* Tags and metadata
-
-Featured profiles include:
-
-* 👑 මළිගාවේ රාජා
-* 👑 නැදුන්ගමුවේ රාජා
-* 👑 මිල්ලන්ගොඩ රාජා
-* 🐘 හෙයියන්තුඩුවේ රාජා
-* 🐘 ඉන්දි රාජා
-* 🐘 කණ්ඩුල
-* 🐘 ටිකිරි
-* 🐘 කතරගම වාසනා
-* 🌿 වන දළ ඇතා
-* 🌿 අලි මව සහ පැටවා
-* 🌿 උඩවලවේ පැටවා
-* 🌿 තණබිමේ අලි රැළ
-
----
-
-### ❤️ Favorite Elephant Save System
-
-Users can save their favorite elephant profiles using the heart button.
-
-Features:
-
-* Save favorite profiles
-* Remove saved profiles
-* Favorites stored using `localStorage`
-* Saved list visible on the page
-* Data remains after page refresh
-
----
-
-### 🔍 Search & Filter System
-
-Users can search and filter elephant profiles by:
-
-* Name
-* Category
-* Tags
-* Keywords
-* Famous elephants
-* Ceremonial elephants
-* Wild elephants
-* Conservation stories
-
-The website also includes quick search chips for faster navigation.
-
----
-
-### 📖 Full Story Modal
-
-Each elephant profile includes a detailed popup modal with:
-
-* Large profile image
-* Full story
-* Elephant type
-* Era
-* Theme
-* Category
-* Special notes
-* Extra description
-
-This gives the website a more professional and web-application style experience.
-
----
-
-### 📋 Copy & Download Profile Card
-
-Each profile includes useful actions:
-
-* 📋 Copy profile summary
-* 📥 Download profile card as a text file
-
-This adds practical user interaction and improves the overall project quality.
-
----
-
-### 📊 Conservation Dashboard
-
-A visual conservation dashboard section includes:
-
-* Population trend visualization
-* Conservation statistics
-* Major threats
-* Human-elephant conflict awareness
-* Habitat and corridor protection awareness
-
----
-
-### 🛡️ Ethical Wildlife Tourism Checklist
-
-The website includes an interactive responsible visitor checklist.
-
-Users can tick important actions such as:
-
-* Do not feed elephants
-* Keep a safe distance
-* Do not throw plastic
-* Follow guide instructions
-* Avoid flash and loud noise
-
-When the checklist is completed, the user unlocks:
-
-🏆 **Elephant Guardian Badge**
-
----
-
-### 🧠 Quiz Badge System
-
-A Sinhala elephant knowledge quiz with:
-
-* Multiple-choice questions
-* Instant correct / wrong feedback
-* Score calculation
-* Progress display
-* Final badge system
-
-Quiz badges include:
-
-* 🐾 Beginner
-* 🌿 Wildlife Learner
-* 🏆 Elephant Guardian
-
----
-
-### 🖼️ Animated Image Gallery
-
-The gallery section includes:
-
-* Wildlife images
-* Hover animations
-* Smooth zoom effect
-* Lightbox popup viewer
-* Previous / next image navigation
-* Keyboard navigation support
-
----
-
-### 🔊 Forest Ambience Audio
-
-The website includes a forest ambience feature.
-
-Users can:
-
-* Turn ambience sound on
-* Turn ambience sound off
-* Experience a more immersive wildlife feeling
-
----
-
-### 🧑‍💻 Admin Demo Mode
-
-A demo admin mode is included to make the project feel like a real web application.
-
-Users can:
-
-* Add a new elephant profile
-* Add an image URL
-* Add a description
-* Save profile using `localStorage`
-* Clear custom profiles
-
-This is useful for demonstrating frontend logic and local data handling.
-
----
-
-### 📱 Fully Responsive Design
-
-The website is designed to work smoothly on:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile
-
-Responsive sections include:
-
-* Navbar
-* Hero section
-* Real Sri Lanka map
-* Profile cards
-* Image gallery
-* Forms
-* Quiz
-* Checklist
-* Modals
-
----
-
-## 🎨 UI / UX Highlights
-
-* 🌿 Premium green nature theme
-* 🐘 Elephant heritage branding
-* ✨ Smooth scroll animations
-* 🍃 Floating leaf effects
-* 📌 Sticky navigation
-* 📊 Animated counters
-* 🖼️ Lightbox gallery
-* 🧭 Interactive map
-* 🧠 Quiz interactions
-* ❤️ Favorite system
-* 🔔 Toast notifications
-* 📱 Mobile-first responsive layout
-* 🟢 Green gradient visual identity
-
----
-
-## 🛠️ Technologies Used
-
-| Technology   | Purpose                                |
-| ------------ | -------------------------------------- |
-| HTML5        | Website structure                      |
-| CSS3         | Styling, animations, responsive design |
-| JavaScript   | Interactivity and frontend logic       |
-| LocalStorage | Favorites and admin demo data          |
-| Vercel       | Live deployment                        |
-| GitHub       | Version control and project hosting    |
-
----
-
-## 📂 Project Structure
+Prerequisite: Node.js 22 or newer.
 
 ```bash
-Gaja-Wanshaya-LK/
-│
-├── index.html
-└── README.md
+git clone https://github.com/LithiraLiyanage/Gaja-Wanshaya-LK.git
+cd Gaja-Wanshaya-LK
+npm ci
+npm run dev
 ```
 
-This is a clean static website.
-No backend or database setup is required.
+Visit **http://localhost:4173**. Set the `PORT` environment variable to change the port.
 
----
+```bash
+npm run test   # unit, template and HTTP integration tests
+npm run build  # generate a self-contained static dist/ folder
+npm run check  # tests + static build
+npm run start  # HTTP server without watch mode
+npx playwright install chromium  # one-time browser installation
+npm run test:e2e  # desktop and mobile browser journeys
+```
 
-## 💡 Future Improvements
+The client and backend use standard JavaScript modules; no production runtime package installation is needed. A static host can also serve `dist/` directly. Do not open the HTML via `file://` because browsers restrict module imports.
 
-* Add Node.js / Express.js backend
-* Add MongoDB database for elephant profiles
-* Add admin authentication system
-* Add real Leaflet.js map with coordinates
-* Add district-based human-elephant conflict reports
-* Add downloadable PDF awareness report
-* Add multilingual support
-* Add API-based wildlife data
-* Add dashboard analytics
-* Add image upload support for admin mode
+## Project structure
 
----
+```text
+Gaja-Wanshaya-LK/
+├── index.html                 # HTML shell, navigation, metadata
+├── assets/
+│   ├── brand.svg               # Original elephant brand mark
+│   ├── fonts/                  # Self-hosted Noto Sans Sinhala and license
+│   └── images/                 # Local photos, map and illustrative assets
+├── src/
+│   ├── app.js                  # Routing, interaction and stored state
+│   ├── view.js                 # Reusable page and dialog templates
+│   ├── state.js                # Validation, search and storage helpers
+│   ├── icons.js                # Inline vector icon set
+│   ├── styles.css              # Design system and responsive styles
+│   └── data/                   # Catalog, image attribution, learning content
+├── server/
+│   ├── index.js                # Development/production HTTP server
+│   └── catalog.js              # Shared read-only catalogue service
+├── api/catalog.js              # Vercel serverless catalogue API
+├── scripts/build.js            # Static deployment build
+├── tests/                      # Automated tests
+├── docs/                       # Architecture and media credits
+├── .github/workflows/ci.yml     # CI test and build pipeline
+├── package.json
+└── vercel.json
+```
 
-## 🎯 Project Value
+## Catalogue API
 
-This project demonstrates:
+The local Node server and Vercel serverless function expose the same read-only API:
 
-* Frontend development skills
-* UI / UX design ability
-* Sinhala digital content creation
-* Interactive JavaScript logic
-* Responsive web design
-* LocalStorage data handling
-* Static website deployment
-* Wildlife and conservation awareness
+```text
+GET /api/catalog
+GET /api/catalog?type=all
+GET /api/catalog?type=profiles&category=wild
+GET /api/catalog?type=profiles&q=Raja&sort=name
+GET /api/catalog?type=profiles&id=nadungamuwa-raja
+GET /api/catalog?type=places&id=minneriya
+```
 
----
+Successful responses contain `data`; lists also return a `count`. Invalid parameters return 400 and unknown IDs return 404. Static builds use the same bundled catalogue and do not require an API endpoint.
 
-## 👨‍💻 Developer
+## Deployment
 
-<div align="center">
+- **Vercel:** Import the repository, choose the branch, use the provided `vercel.json` (`npm run build`, output `dist`). The read-only API is available through the serverless function.
+- **GitHub Pages / other static hosts:** publish the generated `dist/` directory; relative asset URLs and hash routing support project subpaths. The catalogue API requires a Node or serverless host.
 
-### Lithira Liyanage
+No database credentials, API keys, or cloud accounts are required for local use.
 
-**Full Stack Developer | AI & Cloud Enthusiast | IT Undergraduate**
+## Data, privacy & responsible publishing
 
-<br/>
+- Local storage contains favorites, private user-created profiles, quiz/checklist progress, visit notes and personal pledges. Nothing is submitted to a server.
+- The previous favorite and custom-profile records are migrated where valid.
+- The catalogue API serves only curated educational records; there is **no authenticated admin or shared database**.
+- Historic elephant survey counts are source-linked snapshots, not precise population trends.
+- Destination pins show approximate sites, not real-time animal locations, routes or opening status.
+- Original historical profile descriptions should be independently verified before research or formal publication.
+- Photos are credited on the website and in [media credits](./docs/media-credits.md). Representative photos and the one generated illustration are labelled.
 
-[![GitHub](https://img.shields.io/badge/GitHub-LithiraLiyanage-181717?style=for-the-badge\&logo=github)](https://github.com/LithiraLiyanage)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Lithira_Liyanage-0A66C2?style=for-the-badge\&logo=linkedin)](https://linkedin.com/in/lithira-liyanage-667b99403)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-2F7D59?style=for-the-badge\&logo=vercel)](https://lithira-liyanage.vercel.app)
-[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=for-the-badge\&logo=medium)](https://medium.com/@lithiraliyanage666)
+## Developer
 
-</div>
+**Lithira Liyanage** — IT undergraduate · Full Stack Development · AI & Cloud
 
----
+- [GitHub](https://github.com/LithiraLiyanage)
+- [LinkedIn](https://linkedin.com/in/lithira-liyanage-667b99403)
+- [Portfolio](https://lithira-liyanage.vercel.app)
+- [Medium](https://medium.com/@lithiraliyanage666)
 
-## ⭐ Support
-
-If you like this project, please consider giving it a star on GitHub.
-
-<div align="center">
-
-### 🐘 “Protect elephants. Protect nature. Protect our future.” 🌿
-
-<br/>
-
-![GitHub Repo stars](https://img.shields.io/github/stars/LithiraLiyanage/Gaja-Wanshaya-LK?style=social)
-![GitHub forks](https://img.shields.io/github/forks/LithiraLiyanage/Gaja-Wanshaya-LK?style=social)
-
-</div>
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:D8E89A,45:8ACB8B,75:2F7D59,100:0B3D2E&height=120&section=footer" />
-
-</div>
-
+**Discover. Understand. Protect.**
