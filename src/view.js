@@ -75,7 +75,9 @@ const feature = (i, title, desc, href) =>
 export function card(p, saved, fullActions = false, compare = []) {
   const isSaved = saved.includes(p.id);
   return (
-    '<article class="profile-card"><div class="profile-image">' +
+    '<article class="profile-card" data-category="' +
+    e(p.category) +
+    '"><div class="profile-image">' +
     img(photo(p), p.representative ? 'Representative image of elephants or heritage' : p.name) +
     '<span class="tag">' +
     e(categories[p.category] || p.category) +
@@ -764,7 +766,9 @@ export function gallery(state, embedded = false) {
       .filter(([p]) => state.gallery === 'All' || p.category === state.gallery)
       .map(
         ([p, i]) =>
-          '<button class="gallery-item" data-action="gallery-open" data-id="' +
+          '<button class="gallery-item" data-category="' +
+          e(p.category) +
+          '" data-action="gallery-open" data-id="' +
           i +
           '">' +
           img(p.url, p.title) +

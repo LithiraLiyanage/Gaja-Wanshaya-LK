@@ -183,6 +183,7 @@ function render(animate = true) {
     credits: view.credits,
   };
   document.body.classList.toggle('is-journey', state.route === 'home');
+  document.body.dataset.route = state.route;
   app.innerHTML = views[state.route](state);
   if (animate) {
     app.classList.remove('page-enter');

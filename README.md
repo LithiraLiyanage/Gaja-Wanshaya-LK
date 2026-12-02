@@ -27,7 +27,7 @@ This is an independent **educational portfolio project**, not an official govern
 
 ![Desktop homepage](./docs/screenshots/home.jpg)
 
-[Habitat explorer](./docs/screenshots/habitat-explorer.jpg) · [Elephant catalogue](./docs/screenshots/heritage.jpg) · [Conservation dashboard](./docs/screenshots/conservation.jpg) · [Mobile homepage](./docs/screenshots/mobile.jpg)
+[Colorful species cards](./docs/screenshots/species-heritage.jpg) · [Mobile species cards](./docs/screenshots/species-mobile.jpg) · [Habitat explorer](./docs/screenshots/habitat-explorer.jpg) · [Elephant catalogue](./docs/screenshots/heritage.jpg) · [Conservation dashboard](./docs/screenshots/conservation.jpg) · [Mobile homepage](./docs/screenshots/mobile.jpg)
 
 ## Features
 
@@ -45,7 +45,7 @@ This is an independent **educational portfolio project**, not an official govern
 
 ### UI/UX
 
-- Editorial forest-green, neutral cream and warm gold design system.
+- Island Spectrum design system — botanical greens, reservoir blues, orchid violet, temple saffron, teal and lotus rose; color-coded navigation, topic cards, categories and interactive panels.
 - Mobile-first responsive screens, self-hosted Sinhala fonts, optimized WebP files.
 - Real Wikimedia Commons photographs, including images from all six destinations.
 - Cinematic photo transitions, floating leaves, animated title, animated counters, scroll reveal and hover effects with reduced-motion support.
@@ -90,6 +90,7 @@ Gaja-Wanshaya-LK/
 │   ├── view.js                 # Reusable page and dialog templates
 │   ├── journey.js              # Complete single-page heritage journey
 │   ├── journey.css             # Reference-inspired home-page presentation
+│   ├── colors.css              # Island Spectrum semantic color theme
 │   ├── state.js                # Validation, search and storage helpers
 │   ├── icons.js                # Inline vector icon set
 │   ├── styles.css              # Design system and responsive styles

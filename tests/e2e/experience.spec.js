@@ -135,3 +135,33 @@ test('unified homepage connects the original sections and new features', async (
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     .toBeTruthy();
 });
+
+test('section themes and category colors remain distinct on every viewport', async ({ page }) => {
+  await page.goto('/#home/about');
+  await expect(page.locator('.species-card')).toHaveCount(4);
+  const topicColors = await page
+    .locator('.species-card')
+    .evaluateAll((cards) =>
+      cards.map((card) => getComputedStyle(card).getPropertyValue('--tone').trim()),
+    );
+  expect(new Set(topicColors).size).toBe(4);
+  const sectionColors = await page
+    .locator('.journey-section:not(.journey-dark)')
+    .evaluateAll((sections) =>
+      sections.map((section) => getComputedStyle(section).getPropertyValue('--tone').trim()),
+    );
+  expect(new Set(sectionColors).size).toBeGreaterThanOrEqual(6);
+  const categoryColors = await page
+    .locator('#results .profile-card')
+    .evaluateAll((cards) =>
+      cards.map((card) => [
+        card.dataset.category,
+        getComputedStyle(card).getPropertyValue('--tone').trim(),
+      ]),
+    );
+  expect(new Map(categoryColors).size).toBeGreaterThanOrEqual(5);
+  expect(new Set(categoryColors.map(([, color]) => color)).size).toBeGreaterThanOrEqual(4);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    .toBeTruthy();
+});

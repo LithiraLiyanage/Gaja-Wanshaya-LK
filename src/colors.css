@@ -1,0 +1,1146 @@
+/*
+ * Gaja Wanshaya / Island Spectrum
+ * A botanical palette inspired by rainforest greens, reservoir blues, sunset
+ * amber, temple saffron, orchid violet and lotus pink. Forest remains the
+ * brand anchor; distinct hues encode topics and make long pages easy to scan.
+ * Shared semantic tokens are used on both the journey and standalone pages.
+ */
+:root {
+  --tone: #176b4c;
+  --bright: #259c73;
+  --wash: #d8f3e5;
+  --surface: #f1fcf5;
+  --stroke: #9dd8ba;
+  --ink: #164b36;
+  --glow: #a2ecd0;
+  --sun: #f5c35c;
+  --ocean: #1478a8;
+}
+/* Emerald — forest, wildlife and responsible tourism. */
+:is(
+  #journey-about,
+  #journey-checklist,
+  .species-card:nth-child(1),
+  .fact:nth-child(1),
+  .fact:nth-child(5),
+  .journey-stat-grid article:nth-child(1),
+  .feature-tile:nth-child(1),
+  .journey-timeline article:nth-child(4),
+  [data-category='wild'],
+  [data-category='Wildlife'],
+  .filter-tab[data-id='wild'],
+  .filter-tab[data-id='Wildlife'],
+  .destination-item[data-id='minneriya'],
+  .map-marker[data-id='minneriya'],
+  .plan-pick[data-id='minneriya'],
+  .journal-counts > div:nth-child(1),
+  .quiz-option:nth-child(1),
+  .check-row:nth-child(1),
+  .threat:nth-of-type(4)
+) {
+  --tone: #15734e;
+  --bright: #28a879;
+  --wash: #d6f5df;
+  --surface: #f2fcf4;
+  --stroke: #9bdcb7;
+  --ink: #124a33;
+  --glow: #9ce8bb;
+}
+/* Indigo / orchid — cultural learning and history. */
+:is(
+  #journey-story,
+  #journey-quiz,
+  .species-card:nth-child(2),
+  .fact:nth-child(3),
+  .journey-stat-grid article:nth-child(4),
+  .feature-tile:nth-child(2),
+  .journey-timeline article:nth-child(1),
+  [data-category='ceremonial'],
+  [data-category='Heritage'],
+  .filter-tab[data-id='ceremonial'],
+  .filter-tab[data-id='Heritage'],
+  .destination-item[data-id='wasgamuwa'],
+  .map-marker[data-id='wasgamuwa'],
+  .plan-pick[data-id='wasgamuwa'],
+  .journal-counts > div:nth-child(3),
+  .quiz-option:nth-child(3),
+  .check-row:nth-child(3),
+  body[data-route='learn']
+) {
+  --tone: #6842a6;
+  --bright: #9670d8;
+  --wash: #e9ddff;
+  --surface: #f9f5ff;
+  --stroke: #cbb5ee;
+  --ink: #49317c;
+  --glow: #d4b9f9;
+}
+/* Amber / saffron — tusker stories and cultural treasures. */
+:is(
+  #journey-profiles,
+  #journey-gallery,
+  .species-card:nth-child(3),
+  .fact:nth-child(4),
+  .journey-stat-grid article:nth-child(3),
+  .feature-tile:nth-child(3),
+  .journey-timeline article:nth-child(2),
+  [data-category='famous'],
+  [data-category='historical'],
+  .filter-tab[data-id='famous'],
+  .filter-tab[data-id='historical'],
+  .destination-item[data-id='yala'],
+  .map-marker[data-id='yala'],
+  .plan-pick[data-id='yala'],
+  .journal-counts > div:nth-child(2),
+  .quiz-option:nth-child(4),
+  .check-row:nth-child(4),
+  .threat:nth-of-type(3),
+  body[data-route='heritage'],
+  body[data-route='gallery']
+) {
+  --tone: #9a5516;
+  --bright: #df9641;
+  --wash: #ffebbe;
+  --surface: #fff9ed;
+  --stroke: #eac78e;
+  --ink: #764210;
+  --glow: #ffda8d;
+}
+/* Reservoir blue — locations, maps, facts, planning. */
+:is(
+  #journey-map,
+  #journey-planner,
+  #journey-facts,
+  .species-card:nth-child(4),
+  .fact:nth-child(2),
+  .journey-stat-grid article:nth-child(2),
+  .feature-tile:nth-child(4),
+  .journey-timeline article:nth-child(3),
+  .destination-item[data-id='udawalawe'],
+  .map-marker[data-id='udawalawe'],
+  .plan-pick[data-id='udawalawe'],
+  .quiz-option:nth-child(2),
+  .check-row:nth-child(2),
+  body[data-route='explore'],
+  body[data-route='planner']
+) {
+  --tone: #14668e;
+  --bright: #26a3d1;
+  --wash: #d5f0ff;
+  --surface: #f0faff;
+  --stroke: #a5d3e9;
+  --ink: #174e71;
+  --glow: #a9e7fa;
+}
+/* Lotus rose — volunteering, care and the personal collection. */
+:is(
+  #journey-pledge,
+  #journey-admin,
+  [data-category='custom'],
+  .filter-tab[data-id='custom'],
+  .destination-item[data-id='pinnawala'],
+  .map-marker[data-id='pinnawala'],
+  .plan-pick[data-id='pinnawala'],
+  .check-row:nth-child(5),
+  .threat:nth-of-type(2),
+  body[data-route='collection']
+) {
+  --tone: #a13d69;
+  --bright: #d7759b;
+  --wash: #ffe0ed;
+  --surface: #fff5f9;
+  --stroke: #e9b2ca;
+  --ink: #802c52;
+  --glow: #fab9d4;
+}
+/* Teal — conservation science and protected habitats. */
+:is(
+  #journey-conservation,
+  [data-category='conservation'],
+  [data-category='Conservation'],
+  .filter-tab[data-id='conservation'],
+  .filter-tab[data-id='Conservation'],
+  .destination-item[data-id='kaudulla'],
+  .map-marker[data-id='kaudulla'],
+  .plan-pick[data-id='kaudulla'],
+  body[data-route='conservation']
+) {
+  --tone: #087b79;
+  --bright: #21b4b0;
+  --wash: #d3f6f0;
+  --surface: #effcf9;
+  --stroke: #9cdbd4;
+  --ink: #105759;
+  --glow: #9fe8da;
+}
+/* Chromatic transitions and independent section backgrounds. */
+body.is-journey {
+  --paper: #fffdf7;
+}
+body:not(.is-journey)[data-route] {
+  background: linear-gradient(135deg, var(--wash) 0, var(--surface) 380px, #fffdf8 740px);
+}
+body:not(.is-journey) .page-heading h1 {
+  color: var(--ink);
+}
+body:not(.is-journey) .page-heading .eyebrow {
+  color: var(--tone);
+}
+#journey-scroll-progress {
+  height: 4px;
+  background: linear-gradient(90deg, #4ddc92 0%, #57c5ed 26%, #e1abfc 50%, #ffba60 75%, #ef80a6);
+}
+.is-journey .site-header.scrolled {
+  background: #fffdf8f5;
+  border-color: #dedcd2;
+}
+.is-journey .site-header.scrolled .site-nav a[aria-current] {
+  color: #8b470f;
+}
+.is-journey .site-header .site-nav a[aria-current]::after {
+  background: linear-gradient(90deg, #23b785, #f4b64d);
+  height: 3px;
+}
+.is-journey .site-header .count {
+  background: #ffcd72;
+  color: #523613;
+}
+.is-journey .site-header.scrolled .saved-link {
+  background: #fff2dd;
+  color: #85521e;
+  border-color: #eace9a;
+}
+.journey-hero.hero {
+  background:
+    radial-gradient(ellipse at 85% 12%, #236b66 0, transparent 58%),
+    radial-gradient(ellipse at 0% 82%, #286b3e 0, transparent 54%),
+    radial-gradient(ellipse at 95% 100%, #8a602a 0, transparent 42%),
+    linear-gradient(125deg, #102e28, #144d43 57%, #15443e);
+}
+.journey-intro .hero-tag {
+  background: #123a31a6;
+  border-color: #adedd75e;
+  color: #dbf7ed;
+}
+.journey-intro h1 span {
+  background-image: linear-gradient(100deg, #8bf2bd, #dcf6a0, #ffcf71, #ffd6a2, #8bf2bd);
+}
+.journey-intro .button.primary,
+.journey-final .button.primary {
+  background: linear-gradient(110deg, #ffd475, #ffba58);
+  border-color: #ffd782;
+  color: #3c2b10;
+  box-shadow: 0 7px 22px #f2bd482d;
+}
+.journey-intro .button.glass:nth-child(2) {
+  background: #267c805b;
+  border-color: #6bd2db8c;
+}
+.journey-intro .journey-audio {
+  background: #8d6ac333;
+  border-color: #c8a7ee69;
+}
+.journey-hero-stats > div {
+  border-radius: 9px;
+  border: 1px solid #a0ebd138;
+  border-top: 3px solid #6de5ae;
+  background: linear-gradient(155deg, #59d8a025, #0a392a2b);
+}
+.journey-hero-stats > div:nth-child(2) {
+  border-top-color: #ffcd73;
+  background: linear-gradient(155deg, #ffc25a25, #6d4c1b26);
+}
+.journey-hero-stats > div:nth-child(3) {
+  border-top-color: #81d8f5;
+  background: linear-gradient(155deg, #64d6fa25, #174b5c28);
+}
+.journey-hero-stats > div:nth-child(1) strong {
+  color: #9df2bf;
+}
+.journey-hero-stats > div:nth-child(2) strong {
+  color: #ffda8f;
+}
+.journey-hero-stats > div:nth-child(3) strong {
+  color: #a7e8ff;
+}
+.journey-hero-stats span {
+  color: #d7e9dd;
+}
+.journey-slider {
+  border-color: #b8f1dc55;
+  box-shadow:
+    0 32px 80px #031f2080,
+    0 0 60px #47988b17;
+}
+.slider-label i {
+  background: #84f3af;
+}
+.slider-kicker {
+  color: #ffd17d;
+}
+.slider-dots button.active::after {
+  background: #ffd783;
+}
+.journey-stats {
+  background: linear-gradient(110deg, #f4fdf5, #f5f9ff 34%, #fff5e2 66%, #faf1ff);
+  border-bottom-color: #e7dcd1;
+}
+.journey-stat-grid {
+  gap: 12px;
+  padding-block: 22px;
+}
+.journey-stat-grid article,
+.journey-stat-grid article:first-child,
+.journey-stat-grid article:last-child {
+  background: linear-gradient(140deg, var(--wash), var(--surface) 85%);
+  border: 1px solid var(--stroke);
+  border-top: 4px solid var(--bright);
+  border-radius: 14px;
+  padding: 20px;
+}
+.journey-stat-grid strong,
+.journey-stat-grid h3 {
+  color: var(--ink);
+}
+.journey-stat-grid .stat-num,
+.journey-stat-grid a {
+  color: var(--tone);
+}
+.journey-index a {
+  background: #fff;
+  border-color: #e1ddcf;
+  color: #3b6855;
+}
+.journey-index a:nth-of-type(3n + 1) {
+  color: #176b4c;
+  background: #e5f7e9;
+  border-color: #b9e1c5;
+}
+.journey-index a:nth-of-type(3n + 2) {
+  color: #185e86;
+  background: #e6f5ff;
+  border-color: #b9d9ed;
+}
+.journey-index a:nth-of-type(3n) {
+  color: #754c19;
+  background: #fff0d9;
+  border-color: #ecd3aa;
+}
+.journey-index a:is(:hover, [aria-current]) {
+  background: #1c6249;
+  border-color: #1c6249;
+  color: #fff;
+}
+.journey-section:not(.journey-dark) {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--glow) 52%, transparent),
+      transparent 49%
+    ),
+    radial-gradient(
+      ellipse at 0% 70%,
+      color-mix(in srgb, var(--wash) 70%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(135deg, var(--surface), #fffdf8 65%);
+  border-top: 1px solid color-mix(in srgb, var(--stroke) 65%, #fff);
+  border-bottom: 0;
+}
+#journey-profiles {
+  background: linear-gradient(150deg, #fff6df 0, #fffdf5 400px, #fffdf8 100%);
+}
+#journey-gallery {
+  background:
+    radial-gradient(ellipse at 90% 0, #ffdda8 0, transparent 50%),
+    linear-gradient(145deg, #fff9e8, #fffdf8 75%);
+}
+#journey-map {
+  background:
+    radial-gradient(ellipse at 0 18%, #ceeaff 0, transparent 60%),
+    linear-gradient(135deg, #f1fbff, #f7fcf5);
+}
+#journey-pledge {
+  background:
+    radial-gradient(ellipse at 100% 5%, #f9cddf 0, transparent 48%),
+    linear-gradient(135deg, #fff4f6, #fffcf6);
+}
+#journey-admin {
+  background:
+    radial-gradient(ellipse at 0% 0%, #f1e5ff, transparent 49%),
+    linear-gradient(135deg, #fff9f9, #fff1ee);
+}
+.journey-section:not(.journey-dark) .journey-heading h2 {
+  color: var(--ink);
+}
+.journey-section:not(.journey-dark) .journey-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--stroke);
+  background: var(--wash);
+  color: var(--tone);
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+.journey-section:not(.journey-dark) .journey-heading .eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bright);
+  margin-right: 8px;
+}
+.journey-section .journey-heading p {
+  color: #465753;
+}
+.journey-dark .journey-heading p {
+  color: #f6dfcb;
+}
+/* Four vivid, restrained illustrated topic cards; different colors for each topic. */
+.species-card,
+.fact,
+.feature-tile {
+  background: linear-gradient(145deg, var(--wash), var(--surface) 72%);
+  border-color: var(--stroke);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--tone) 9%, transparent);
+}
+.species-card {
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid var(--bright);
+  position: relative;
+}
+.species-card::before {
+  content: '';
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  right: -54px;
+  top: -72px;
+  background: var(--glow);
+  opacity: 0.65;
+  z-index: -1;
+  transition: transform 0.35s ease;
+}
+.species-card:hover::before {
+  transform: scale(1.22);
+}
+.species-card .feature-icon,
+.fact .feature-icon,
+.feature-tile .feature-icon {
+  color: #fff;
+  background: linear-gradient(
+    145deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 75%, var(--bright))
+  );
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tone) 24%, transparent);
+}
+.species-card .feature-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+}
+.species-card .feature-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+.species-card h3,
+.fact h3,
+.feature-tile h3 {
+  color: var(--ink);
+}
+.species-card p,
+.fact p {
+  color: #43544e;
+}
+.species-card p {
+  flex: 1;
+}
+.species-card .species-index {
+  color: var(--tone);
+  font-size: 12px;
+}
+.species-card .text-button {
+  color: var(--tone);
+  border-top-color: var(--stroke);
+}
+.species-card:hover,
+.fact:hover,
+.feature-tile:hover {
+  border-color: var(--bright);
+  box-shadow: 0 15px 32px color-mix(in srgb, var(--tone) 15%, transparent);
+}
+.fact {
+  border-top: 3px solid var(--bright);
+  transition:
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.journey .fact:first-child {
+  background: linear-gradient(145deg, #075543, #147454 62%, #14877a);
+  border-color: #258c6d;
+}
+.journey .fact:first-child .feature-icon {
+  background: linear-gradient(135deg, #f6cb65, #ffdfa0);
+  color: #3d4e22;
+}
+.journey .fact:first-child h3 {
+  color: #fff;
+}
+.journey .fact:first-child p {
+  color: #e3f8ea;
+}
+/* Locations, map markers and itinerary use consistent place hues. */
+.map-panel {
+  background: linear-gradient(145deg, #ffffff, #e9f7ff);
+  border-color: #b5d7e7;
+  box-shadow: 0 12px 32px #20658f0d;
+}
+.map-top h2 {
+  color: #195a7f;
+}
+.map-top .eyebrow {
+  color: #146e9a;
+}
+.map-canvas {
+  border: 1px solid #a5d3e9;
+  box-shadow: 0 7px 20px #1c689719;
+}
+.map-marker > span {
+  background: var(--tone);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--tone) 36%, transparent);
+}
+.map-marker b {
+  color: var(--ink);
+}
+.map-marker.active > span {
+  background: var(--tone);
+  box-shadow:
+    0 0 0 6px var(--glow),
+    0 6px 16px #184c4b54;
+}
+.map-legend i {
+  background: #247f9c;
+}
+.destination {
+  border-color: #b5d7e7;
+  background: linear-gradient(160deg, #fff, #f0fcff);
+  box-shadow: 0 12px 30px #236d8b0b;
+}
+.destination .tag {
+  background: #f1d17e;
+  color: #56380d;
+  border-color: #ffe5a6;
+}
+.destination-content h2 {
+  color: #145c7f;
+}
+.destination-content .eyebrow {
+  color: #156b8e;
+}
+.destination-item,
+.plan-pick {
+  background: linear-gradient(145deg, var(--wash), var(--surface));
+  border-color: var(--stroke);
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.destination-item.active,
+.plan-pick.active {
+  border-color: var(--tone);
+  box-shadow:
+    inset 3px 0 var(--bright),
+    0 5px 16px color-mix(in srgb, var(--tone) 11%, transparent);
+  background: var(--wash);
+}
+.destination-number {
+  background: var(--tone);
+  color: white;
+}
+.destination-item small {
+  color: #4e5c59;
+}
+.destination-item .icon,
+.plan-pick .icon {
+  color: var(--tone);
+}
+.destination-content .thumbs button.active {
+  border-color: #2085aa;
+}
+#journey-map .button.primary,
+#journey-planner .button.primary,
+body[data-route='explore'] .destination-content .button.primary,
+body[data-route='planner'] .button.primary {
+  background: linear-gradient(120deg, #185d84, #1477a0);
+  color: #fff;
+}
+#journey-map .button.outline,
+#journey-planner .button.outline {
+  color: #145b81;
+  border-color: #abd4e6;
+  background: #fff;
+}
+/* Encyclopedia and saved collection: category colors survive search/sort. */
+.profile-card {
+  border-color: var(--stroke);
+  background: linear-gradient(165deg, #fff 25%, var(--surface) 80%, var(--wash));
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--tone) 8%, transparent);
+}
+.profile-card .profile-info {
+  border-top: 4px solid var(--bright);
+}
+.profile-card .profile-info h3 {
+  color: var(--ink);
+}
+.profile-card .profile-info .overline {
+  color: var(--tone);
+  font-weight: 700;
+}
+.profile-card .profile-info p {
+  color: #48544c;
+}
+.profile-card .tag {
+  background: var(--tone);
+  color: white;
+  border-color: #ffffffb5;
+}
+.profile-card .text-button {
+  color: var(--tone);
+  border-top-color: var(--stroke);
+}
+.profile-card .card-tools {
+  border-top-color: var(--stroke);
+}
+.profile-card .card-tools .icon-button,
+.profile-card .compare-button {
+  color: var(--tone);
+  background: var(--surface);
+  border-color: var(--stroke);
+}
+.profile-card .compare-button.selected {
+  background: var(--wash);
+  border-color: var(--tone);
+}
+.profile-card .save-button {
+  color: #b54468;
+  background: #fff6fa;
+  border-color: #ffcfdf;
+}
+.profile-card .save-button.is-saved {
+  color: #a63b5b;
+  background: #ffe0ec;
+}
+.profile-card:hover {
+  border-color: var(--bright);
+  box-shadow: 0 16px 37px color-mix(in srgb, var(--tone) 16%, transparent);
+}
+.filter-tab {
+  background: var(--wash);
+  border-color: var(--stroke);
+  color: var(--tone);
+  font-weight: 700;
+}
+.filter-tab.active,
+.filter-tab:hover:not(.active) {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: white;
+}
+.quick-chip {
+  background: #fff2dc;
+  color: #8b5016;
+  border-color: #ebcfa0;
+}
+.quick-chip:nth-of-type(3n + 2) {
+  background: #efe6ff;
+  color: #67409a;
+  border-color: #dcc5f2;
+}
+.quick-chip:nth-of-type(3n + 3) {
+  background: #dff5e7;
+  color: #196b47;
+  border-color: #b6e3c3;
+}
+.quick-chip[aria-pressed='true'],
+.quick-chip:hover {
+  background: #20684d;
+  border-color: #20684d;
+  color: #fff;
+}
+.saved-strip {
+  background: linear-gradient(110deg, #ffe1ed, #fff1e6);
+  color: #91365c;
+  border: 1px solid #eab8cb;
+}
+.saved-strip button {
+  color: #91365c;
+  border-color: #eab8cb;
+}
+.saved-strip .muted {
+  color: #805267;
+}
+.compare-strip {
+  background: linear-gradient(105deg, #ecedff, #f8f4ff);
+  border-color: #cac8ee;
+}
+.compare-strip strong {
+  color: #545096;
+}
+.compare-strip .button.primary {
+  background: #6156a0;
+  color: #fff;
+}
+.compare-strip .button.outline {
+  border-color: #c4b9e6;
+  color: #6156a0;
+}
+/* History has a lavender chapter, then the warm ceremonial dusk of Perahera. */
+.journey-timeline article {
+  background: linear-gradient(110deg, var(--wash), var(--surface) 85%);
+  border-color: var(--stroke);
+  border-left: 4px solid var(--bright);
+}
+.journey-timeline article > span {
+  background: var(--tone);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--tone) 23%, transparent);
+}
+.journey-timeline h3 {
+  color: var(--ink);
+}
+.timeline article:nth-child(1) {
+  border-color: #b086d9;
+}
+.timeline article:nth-child(2) {
+  border-color: #de9a44;
+}
+.timeline article:nth-child(3) {
+  border-color: #40a6cf;
+}
+.timeline article:nth-child(4) {
+  border-color: #43b88b;
+}
+.timeline article:nth-child(1) > span {
+  color: #6842a6;
+}
+.timeline article:nth-child(2) > span {
+  color: #9a5516;
+}
+.timeline article:nth-child(3) > span {
+  color: #14668e;
+}
+.timeline article:nth-child(4) > span {
+  color: #15734e;
+}
+#journey-perahera {
+  background:
+    radial-gradient(ellipse at 85% 15%, #784421 0, transparent 60%),
+    radial-gradient(ellipse at 0 80%, #623546 0, transparent 60%),
+    linear-gradient(135deg, #321b2d, #3b2924 65%, #54391f);
+  border-top: 3px solid #c98947;
+  color: #f6e7d8;
+}
+#journey-perahera .eyebrow {
+  display: inline-block;
+  background: #f9bf6220;
+  border: 1px solid #e8b76166;
+  border-radius: 30px;
+  padding: 7px 12px;
+  color: #ffd994;
+}
+.perahera-copy {
+  background: linear-gradient(140deg, #f5bf6d16, #f5a3bf09);
+  border-color: #e9bf8a46;
+  box-shadow: 0 12px 30px #170c1b24;
+}
+.perahera-copy .feature-icon {
+  background: linear-gradient(135deg, #ffce72, #f8a855);
+  color: #4c2d10;
+}
+.perahera-copy p {
+  color: #f4dfcc;
+}
+.perahera-copy li::marker {
+  color: #ffd18b;
+  font-weight: 700;
+}
+.perahera-copy .button {
+  border-color: #e5b87f91;
+  background: #f6bd7b20;
+}
+.perahera-photos .journey-photo {
+  border: 1px solid #efbf8959;
+}
+.perahera-photos .journey-photo > span {
+  background: linear-gradient(transparent, #331d29e8);
+}
+/* Photography retains natural colors; topic badges and frames add vibrancy. */
+.gallery-item {
+  border: 2px solid var(--stroke);
+  box-shadow: 0 9px 23px #55361114;
+}
+.gallery-item::after {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 75%, #090b14) 100%);
+}
+.gallery-item > span small {
+  display: table;
+  margin-top: 5px;
+  color: #fff;
+  background: var(--tone);
+  border: 1px solid #ffffff54;
+  padding: 3px 8px;
+  border-radius: 20px;
+  line-height: 1.3;
+}
+.gallery-item > .icon {
+  background: #ffffffdf;
+  color: var(--ink);
+  border: 1px solid #fff;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  filter: none;
+}
+.gallery-item:hover {
+  border-color: var(--bright);
+}
+/* Conservation dashboard: two distinct analytical panels, urgent threat labels. */
+.conservation-grid > .editorial-panel:first-child {
+  border: 1px solid #9cdad5;
+  border-top: 4px solid #25b5ad;
+  background: linear-gradient(145deg, #f1fffb, #ffffff);
+}
+.conservation-grid > .editorial-panel:first-child h2 {
+  color: #135d5b;
+}
+.conservation-grid > .editorial-panel:first-child .eyebrow {
+  color: #087b79;
+}
+.conservation-grid > .editorial-panel:last-child {
+  border: 1px solid #e9be9d;
+  border-top: 4px solid #e7a161;
+  background: linear-gradient(155deg, #fff5e3, #ffffff 70%);
+}
+.conservation-grid > .editorial-panel:last-child h2 {
+  color: #85421f;
+}
+.conservation-grid > .editorial-panel:last-child .eyebrow {
+  color: #9a5516;
+}
+.bar {
+  background: linear-gradient(0deg, #216c9a, #258fba);
+  box-shadow: 0 3px 10px #195f8219;
+}
+.bar-col:last-child .bar {
+  background: linear-gradient(0deg, #086b57, #15967a);
+}
+.bar-col > span {
+  color: #345d65;
+}
+.bars {
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #c9e6e5 25%
+  );
+  border-color: #9bcdcb;
+}
+.threat {
+  border-bottom-color: #ebdccf;
+}
+.threat > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--stroke);
+  background: var(--wash);
+  color: var(--tone);
+  border-radius: 11px;
+  font:
+    700 13px Arial,
+    sans-serif;
+}
+.threat:nth-of-type(1) > span {
+  background: #ffe4e0;
+  border-color: #eeb7b0;
+  color: #a53d32;
+}
+.threat h3 {
+  color: #563d2c;
+}
+.sources a {
+  color: #146d91;
+}
+.checklist-layout > .editorial-panel {
+  border-color: #b3dfc3;
+  background: linear-gradient(135deg, #fff, #f4fdf6);
+}
+.check-row {
+  border-bottom: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  margin-bottom: 8px;
+}
+.check-row:last-child {
+  border: 1px solid var(--stroke);
+  margin-bottom: 0;
+}
+.check-row input {
+  accent-color: #15734e;
+}
+.check-row strong {
+  color: var(--ink);
+}
+.check-row:has(input:checked) {
+  border-color: #64b489;
+  background: #dcf7e6;
+}
+.guardian-card {
+  background:
+    radial-gradient(ellipse at 90% 10%, #207c7a, transparent 70%),
+    linear-gradient(145deg, #0e4d36, #12654f);
+  border: 1px solid #288d76;
+  box-shadow: 0 12px 32px #12654f25;
+}
+.badge-icon {
+  background: linear-gradient(145deg, #ffe39e, #e8ac47);
+  color: #584019;
+  box-shadow: 0 7px 18px #7148122b;
+}
+.guardian-card .progress span {
+  background: linear-gradient(90deg, #6cdda9, #ffe188);
+}
+.guardian-card .button.primary {
+  background: #ffd474;
+  color: #4c3012;
+}
+/* Quiz: vivid violet/navy learning environment, still semantic right/wrong colors. */
+.quiz-wrapper {
+  border-color: #c9b7ec;
+  box-shadow: 0 10px 30px #6842a613;
+}
+.quiz-side {
+  background:
+    radial-gradient(ellipse at 100% 0%, #7e56b7, transparent 65%),
+    linear-gradient(145deg, #372a70, #55408c 60%, #345e79);
+}
+.quiz-side .eyebrow,
+.quiz-side-note {
+  color: #e7dafa;
+}
+.quiz-best .icon,
+.quiz-best strong {
+  color: #ffd486;
+}
+.quiz-card {
+  background: linear-gradient(145deg, #fff, #faf5ff);
+}
+.quiz-card h3 {
+  color: #49317c;
+}
+.quiz-card .progress {
+  background: #eadff6;
+}
+.quiz-card .progress span {
+  background: linear-gradient(90deg, #8256b5, #49b9a8, #f3bb59);
+}
+.quiz-option {
+  border-color: var(--stroke);
+  background: var(--surface);
+}
+.quiz-option span {
+  background: var(--tone);
+  color: #fff;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--tone);
+  background: var(--wash);
+}
+.quiz-option.correct {
+  background: #d8f8e2;
+  border-color: #28935d;
+}
+.quiz-option.correct span {
+  color: #fff;
+  background: #1b794b;
+}
+.quiz-option.wrong {
+  background: #ffe2df;
+  border-color: #d8877b;
+}
+.quiz-option.wrong span {
+  color: #fff;
+  background: #aa4138;
+}
+.quiz-card .button.primary {
+  background: linear-gradient(120deg, #59358e, #6b45a6);
+  color: #fff;
+}
+.quiz-card .button.outline {
+  color: #6842a6;
+  border-color: #cdb5e7;
+}
+.quiz-finished h2 {
+  color: #6842a6;
+}
+.explanation {
+  background: #e8f7ec;
+  border-left-color: #37a477;
+  color: #285e42;
+}
+/* Personal planning and contribution panels. */
+.planner-layout > .editorial-panel {
+  background: linear-gradient(145deg, #f2fbff, #fff 70%);
+  border-color: #b5dbef;
+  border-top: 4px solid #43b0da;
+}
+.planner-layout > .editorial-panel:last-child {
+  background: linear-gradient(145deg, #edf9f1, #fff 70%);
+  border-color: #b2dec6;
+  border-top-color: #49b98b;
+}
+.planner-layout .eyebrow {
+  color: #14668e;
+}
+.planner-layout h2 {
+  color: #174e71;
+}
+.journey-form-grid .editorial-panel {
+  background: linear-gradient(145deg, #fff9fc, #fff 75%);
+  border-color: #efc8d8;
+  border-top: 4px solid #d7759b;
+}
+.journey-form-grid .editorial-panel .eyebrow {
+  color: #a13d69;
+}
+.journey-form-grid .editorial-panel h3 {
+  color: #802c52;
+}
+.journey-form-grid .field {
+  color: #6b3c57;
+}
+.journey-form-grid .field input,
+.journey-form-grid .field textarea {
+  border-color: #e8cadd;
+  background: #fffafb;
+}
+.journey-form-grid .field input:focus,
+.journey-form-grid .field textarea:focus {
+  outline-color: #b65e91;
+}
+.journey-form-grid .button.primary {
+  background: linear-gradient(120deg, #9c3a68, #ab467a);
+  color: #fff;
+}
+.journey-form-grid .button.outline {
+  color: #913d69;
+  border-color: #dcaeca;
+}
+.workshop-side {
+  background: linear-gradient(135deg, #eae0ff, #fff1eb);
+  border-color: #dbc3e9;
+}
+.workshop-side .eyebrow {
+  color: #6842a6;
+}
+.workshop-side h3 {
+  color: #50317c;
+}
+.journal-counts > div {
+  background: var(--surface);
+  border-color: var(--stroke);
+  border-top: 3px solid var(--bright);
+}
+.journal-counts strong {
+  color: var(--tone);
+}
+.journal-counts span {
+  color: var(--ink);
+}
+.pledge-side {
+  border-color: #e6b5c8;
+  background: linear-gradient(150deg, #fff0f6, #fffaf4);
+}
+.pledge-side .eyebrow {
+  color: #a13d69;
+}
+.pledge-side h3 {
+  color: #802c52;
+}
+.pledge-side li::marker {
+  color: #b85280;
+}
+.pledge-success {
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #e3f8e8;
+}
+.journey-final {
+  background:
+    radial-gradient(ellipse at 95% 20%, #8b642f, transparent 50%),
+    radial-gradient(ellipse at 0 100%, #0b7c70, transparent 65%),
+    linear-gradient(130deg, #164b37, #154e45 70%, #245d43);
+}
+.final-content .eyebrow {
+  color: #ffdc9b;
+}
+#back-top {
+  background: linear-gradient(145deg, #176c58, #1b5168);
+  border-color: #81d6ba;
+}
+.site-footer {
+  background: linear-gradient(130deg, #102d28 0, #16443d 65%, #322d38);
+  border-top: 3px solid #d2ab57;
+}
+.footer-grid h3 {
+  color: #ffda96;
+}
+.footer-grid > div:nth-child(3) h3 {
+  color: #a4edda;
+}
+.footer-grid > div:nth-child(4) h3 {
+  color: #e0cafa;
+}
+/* Keep contrast and shape cues in addition to color, on any screen width. */
+@media (max-width: 760px) {
+  .journey-stat-grid {
+    gap: 9px;
+    padding-block: 14px;
+  }
+  .journey-stat-grid article,
+  .journey-stat-grid article:first-child,
+  .journey-stat-grid article:last-child {
+    padding: 13px 11px;
+    border: 1px solid var(--stroke);
+    border-top: 3px solid var(--bright);
+  }
+  .species-card .feature-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .species-card .feature-icon .icon {
+    width: 23px;
+    height: 23px;
+  }
+  .journey-section:not(.journey-dark) .journey-heading .eyebrow {
+    padding: 5px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .species-card::before {
+    transition: none;
+  }
+}
